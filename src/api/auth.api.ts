@@ -17,3 +17,8 @@ export const loginApi = async (data: LoginPayload): Promise<LoginResponse> => {
   return response.data;
 };
 
+export const profileApi = async () => {
+  const response = await apiClient.get(ENDPOINTS.PROFILE);
+  return response.data;
+}
+

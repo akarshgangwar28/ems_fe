@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { loginApi } from "../api/auth.api";
-
+import hero from "../assets/hero.jpg"
 export default function Login() {
   const navigate = useNavigate();
 
@@ -40,11 +40,13 @@ export default function Login() {
     }
   };
 
-  return (
+  return (<>
+  <div className="flex  items-center border w-screen h-screen">
+
     <div className="min-h-screen min-w-[50vw] flex items-center justify-center bg-gradient-to-br from-gray-900 to-black">
       <form
         onSubmit={handleLogin}
-        className="bg-gray-800 p-8 rounded-2xl shadow-xl w-80 space-y-5"
+        className="bg-gray-800 p-8 rounded-2xl shadow-xl w-120 space-y-10"
       >
         <h2 className="text-2xl font-bold text-white text-center">
           Login
@@ -79,5 +81,11 @@ export default function Login() {
         </button>
       </form>
     </div>
+     <div className="min-w-[45vw]">
+        <img src={hero}/>
+      </div>
+  </div>
+
+      </>
   );
 }
