@@ -1,6 +1,19 @@
 import React, {  useEffect, useState } from "react";
 import { profileApi } from "../api/auth.api";
 
+type User = {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  address: string;
+  role: string;
+  department: string;
+  status: string;
+  employeeId: string;
+  dateOfJoining: string;
+};
+
 const tabs = ["Personal", "Leave History", "Attendance", "Salary Details"];
 
 const leaveHistory = [
@@ -82,7 +95,7 @@ function InfoCard({ label, value, full }: { label: string; value: string; full?:
 
 export default function UserProfile() {
   const [activeTab, setActiveTab] = useState("Personal");
-  const [userData, setUserData] = useState(null);
+  const [userData, setUserData] = useState<User | null>(null);
 
   const fetchUserData = async () => {
     try{
@@ -144,9 +157,9 @@ export default function UserProfile() {
             <div>
               <p className="text-xs text-gray-400 uppercase tracking-widest font-medium mb-3">Contact Information</p>
               <div className="grid grid-cols-2 gap-3">
-                <InfoCard label="Email" value={userData?.email} />
-                <InfoCard label="Phone" value={userData?.phone || ""} />
-                <InfoCard label="Address" value={userData?.address || ""} full />
+                <InfoCard label="Email" value={userData?.email || " "} />
+                <InfoCard label="Phone" value={userData?.phone || " "} />
+                <InfoCard label="Address" value={userData?.address || " "} full />
               </div>
             </div>
             <div>
